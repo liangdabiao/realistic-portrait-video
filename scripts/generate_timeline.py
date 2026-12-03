@@ -58,7 +58,7 @@ def build_classic_9s_timeline(direction: str) -> Dict:
             "range": f"{clock.fmt(0)}-{clock.fmt(37)} 秒",
             "title": "建立首帧姿态与极静微息",
             "events": [
-                {"time": clock.fmt(0), "frame": 0, "type": "start", "detail": "从首帧静止姿态切入，眼睛睁在放松开度，表情平静，全程闭口"},
+                {"time": clock.fmt(0), "frame": 0, "type": "start", "detail": "从首帧静止姿态切入，眼睛睁在放松开度，表情平静"},
                 {"time": clock.fmt(21), "frame": 21, "type": "micro_life", "detail": "边缘细碎散发极轻飘动，锁骨/领口随呼吸有极轻起伏，衣料光泽缓慢流动"},
             ],
         },
@@ -197,7 +197,7 @@ def build_short_timeline(duration: float, fps: int, direction: str, rng: random.
             "range": f"{clock.fmt(0)}-{clock.fmt(f_s2)} 秒",
             "title": "建立首帧姿态与极静微息",
             "events": [
-                {"time": clock.fmt(0), "frame": 0, "type": "start", "detail": "从首帧开始，眼睛睁在放松开度，表情平静，全程闭口"},
+                {"time": clock.fmt(0), "frame": 0, "type": "start", "detail": "从首帧开始，眼睛睁在放松开度，表情平静"},
                 {"time": clock.fmt(f_micro), "frame": f_micro, "type": "micro_life", "detail": "边缘细碎发丝极轻飘动，锁骨/领口随呼吸有极轻起伏"},
             ],
         },
@@ -302,7 +302,7 @@ def build_long_timeline(duration: float, fps: int, direction: str, rng: random.R
             "range": f"{clock.fmt(0)}-{clock.fmt(f_s2)} 秒",
             "title": "建立首帧姿态与极静微息",
             "events": [
-                {"time": clock.fmt(0), "frame": 0, "type": "start", "detail": "从首帧开始，眼睛睁在放松开度，表情平静，全程闭口"},
+                {"time": clock.fmt(0), "frame": 0, "type": "start", "detail": "从首帧开始，眼睛睁在放松开度，表情平静"},
                 {"time": clock.fmt(f_micro), "frame": f_micro, "type": "micro_life", "detail": "边缘细碎散发极轻飘动，锁骨/领口随呼吸有极轻起伏，其他部位静止"},
             ],
         },
