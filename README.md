@@ -10,7 +10,9 @@
 ## 实际测试效果：
 <img width="588" height="1049" alt="image" src="https://github.com/user-attachments/assets/8c45aba0-ba41-4d1e-b3d5-d6ca4a24f790" />
 
-B站视频地址： https://www.bilibili.com/video/BV1wzkzzME7i/?vd_source=86926e418c83af75f6850b5546388a79
+B站视频地址：https://www.bilibili.com/video/BV1Z9kCzVEBj/?vd_source=86926e418c83af75f6850b5546388a79
+
+https://www.bilibili.com/video/BV1wzkzzME7i/?vd_source=86926e418c83af75f6850b5546388a79
 
 
 ## 一、它解决什么问题？
