@@ -6,6 +6,10 @@
 
 ---
 
+<img width="588" height="1049" alt="image" src="https://github.com/user-attachments/assets/8c45aba0-ba41-4d1e-b3d5-d6ca4a24f790" />
+
+
+
 ## 一、它解决什么问题？
 
 用 AI 让照片里的人物动起来，你大概率踩过这三个坑：
