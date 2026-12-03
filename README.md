@@ -72,7 +72,8 @@ realistic-portrait-video/
 │   │                                      解剖级眨眼光学词库、动态负面词增删表
 │   └── prompt-template-and-example.md   ← 7 段式骨架 + 9 秒完整黄金示范（实测满分原文）
 └── scripts/
-    └── generate_timeline.py             ← 整帧对齐时间轴生成器（零依赖，标准 Python3）
+    ├── generate_timeline.py             ← 整帧对齐时间轴生成器（零依赖，标准 Python3）
+    └── pipeline.py                      ← 小云雀 CLI 一键管线（生图→修补→时间轴→生视频→下载验证）
 ```
 
 ---
@@ -129,6 +130,32 @@ python scripts/generate_timeline.py --preset dynamic --duration 8 --fps 24 --dir
 ```
 
 `--direction` 参数来自**首帧体检**：照片里的人鼻尖朝画面哪一侧，头就只能往哪一侧微转——这是防换脸的核心开关。
+
+### 一键管线（可选，需小云雀 CLI）
+
+`scripts/pipeline.py` 把整条链路串起来，省去手工传参和记命令：
+
+```bash
+# 生图（Seedream 5.5，1.5K，每次只出 1 张）
+python scripts/pipeline.py image --prompt "唐宫女胸像特写…" --dir outputs/demo
+
+# 修补首帧左上角「AI生成」水印
+python scripts/pipeline.py patch --image outputs/demo/xxx.png --out outputs/demo/firstframe_clean.png
+
+# 图生视频（默认 Seedance 2.5 Flash + 480p + 首帧模式）
+python scripts/pipeline.py video --image outputs/demo/firstframe_clean.png \
+    --prompt-file outputs/demo/prompt.md --duration 4 --dir outputs/demo-flash
+```
+
+已内建的踩坑修正（不要改掉）：
+
+| 实现 | 原因 |
+|---|---|
+| `generate-image` 显式 `--generate-image-count 1` | CLI 默认一次出 4 张、按张计费，不写会多扣 3 倍积分 |
+| 生图默认 1.5K，首帧送模型前转 1080×1920 JPEG(q88) | 2K PNG 约 4.8MB，上传超时；JPEG 约 240KB |
+| 水印修补坐标按图宽 / 1600 等比缩放 | 分辨率变化时坐标不缩放会补错位置 |
+
+外部依赖：`pippit-tool-cli`（PATH 可找到，或用 `--cli` 指定）、`magick`（ImageMagick）、`ffprobe`（ffmpeg）。脚本会自行在 PATH 中查找 CLI，不绑定任何用户目录。提交付费任务前请用 `get-credit-balance` 核对余额。
 
 ---
 
