@@ -1,13 +1,15 @@
-# realistic-portrait-video · 逼真人物视频提示词 Skill
+# realistic-portrait-video · 逼真人物视频 Skill
 
 > 一句话：**给一张人物照片，自动产出一套「AI 视频模型」能看懂的中文提示词，让照片里的人动起来——不换脸、没有 AI 味、像真实摄影机拍出来的。**
 >
-> 适用于 Muse、即梦、Seedance、可灵、Veo、Runway 等所有「图生视频 / 首帧图生视频」类模型。
+> 适用于 即梦、Seedance、可灵、Veo、Runway 等所有「图生视频 / 首帧图生视频」类模型。
 
 ---
 
+## 实际测试效果：
 <img width="588" height="1049" alt="image" src="https://github.com/user-attachments/assets/8c45aba0-ba41-4d1e-b3d5-d6ca4a24f790" />
 
+B站视频地址： https://www.bilibili.com/video/BV1wzkzzME7i/?vd_source=86926e418c83af75f6850b5546388a79
 
 
 ## 一、它解决什么问题？
@@ -212,6 +214,7 @@ python scripts/pipeline.py video --image outputs/demo/firstframe_clean.png \
 - 原始提示词来自 X 用户 **@bobolv235824** 公开分享的实拍对照视频（`https://x.com/bobolv235824/status/2125565638341263658`）；
 - 本仓库是对该公开方法论的工程化整理：拆解成可复现的规则、脚本与提示词骨架。感谢原作者的慷慨分享。
 - 仅用于学习与个人创作，请遵守各视频平台的内容规范。
+- 感谢社区支持： https://linux.do
 
 ---
 
