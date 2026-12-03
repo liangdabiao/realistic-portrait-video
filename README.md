@@ -68,7 +68,7 @@ B站视频地址： https://www.bilibili.com/video/BV1wzkzzME7i/?vd_source=86926
    │            判断鼻尖朝向 → 定安全转头方向（优先不翻出没拍到的半边脸）
    │            盘点照片里真实存在的元素（痣、耳环、发丝、光源……）
    ▼
-② 生成时间轴 ── 运行自带脚本，输出整帧对齐、非等间隔的逐秒表演节奏
+② 推演时间轴 ── 直接推理出整帧对齐、非等间隔的逐秒表演节奏（不跑脚本）
    ▼
 ③ 撰写提示词 ── 按 7 段式骨架 + 动态负面词，产出可直接复制的成品
    ▼
@@ -105,16 +105,14 @@ B站视频地址： https://www.bilibili.com/video/BV1wzkzzME7i/?vd_source=86926
 realistic-portrait-video/
 ├── README.md                              ← 本文件
 ├── SKILL.md                               ← 主流程：任务路由、铁律、模式 A/B/C 工作流
-├── references/
-│   ├── methodology-and-anatomy.md         ← 8 大物理支柱、安全转向几何、解剖级眨眼光学词库、负面词动态增删表（模式 A/B）
-│   ├── prompt-template-and-example.md     ← 7 段式骨架 + 9 秒完整范例 + 模式 B 手术改写规范（模式 A/B）
-│   ├── storyboard-protocol.md             ← 分镜短片完整协议：资产法、剧本、模板、写后检查、成片验收（模式 C）
-│   └── seedance-cli-reference.md          ← 即梦 CLI 实测事实：模式语义、参考图规则、命令、踩坑
-└── scripts/
-    ├── generate_timeline.py               ← 整帧对齐时间轴生成器（零依赖，标准 Python3）
-    ├── generate_storyboard_plan.py        ← 多镜头段落规划器（模式 C：输出各段帧区间 + 景别）
-    └── pipeline.py                        ← 小云雀 CLI 一键管线（生图→修补→时间轴→生视频→下载验证）
+└── references/
+    ├── methodology-and-anatomy.md         ← 8 大物理支柱、安全转向几何、解剖级眨眼光学词库、负面词动态增删表（模式 A/B）
+    ├── prompt-template-and-example.md     ← 7 段式骨架 + 9 秒完整范例 + 模式 B 手术改写规范（模式 A/B）
+    ├── storyboard-protocol.md             ← 分镜短片完整协议：资产法、剧本、模板、声音写法、检查表（模式 C）
+    └── seedance-cli-reference.md          ← 即梦 CLI 实测事实：模式语义、参考图规则、命令、踩坑
 ```
+
+> **本 skill 不含脚本。** 时间轴推演、景别编排、台词语速核算、声音动态线设计，全部由 LLM 直接推理完成——这些是创作判断，写成脚本反而会退化成机械执行。CLI 调用、轮询、下载、校验这类确定性动作，由 Agent 直接用 shell 执行，不需要封装。
 
 ---
 
@@ -142,93 +140,6 @@ cp -r realistic-portrait-video ~/.agents/skills/
 1. 把 `references/` 下两个文件 + 你的照片发给任意 AI（ChatGPT / Claude / Gemini）；
 2. 告诉它："严格按照这两个文档的方法，为我的照片生成 7 段式图生视频提示词"；
 3. 把生成的提示词复制到你的视频模型即可。
-
-### 生成时间轴（脚本单独使用）
-
-```bash
-# 经典 9 秒节奏（复刻真人实拍节奏，24fps 整帧对齐）
-python scripts/generate_timeline.py --preset classic9s --direction left
-
-# 任意时长（5/8/10/12 秒…），每次随机生成新的不规律节奏
-python scripts/generate_timeline.py --preset dynamic --duration 8 --fps 24 --direction right
-```
-
-输出示例（节选）：
-
-```text
-时长：9.00 秒 | 帧率：24 fps | 总帧数：216 帧 | 转向：left
-眨眼起始点：1.62, 3.58, 4.92, 6.29, 8.88 秒（间隔：1.96, 1.33, 1.38, 2.58 秒）
-
-### 0.00-1.54 秒 | 建立首帧姿态与极静微息
-- 约 0.00 秒（第 0 帧）：从首帧静止姿态切入
-- 约 0.88 秒（第 21 帧）：边缘细碎散发极轻飘动，锁骨随呼吸极轻起伏
-
-### 2.58-4.17 秒 | 头向画面左侧微转、下巴略收（含浅眨）
-- 约 2.79 秒（第 67 帧）：头部滞后 0.21 秒开始跟随
-- 约 3.04 秒（第 73 帧）：脸侧发丝晚半拍（滞后 0.25 秒）滑动
-...
-```
-
-`--direction` 参数来自**首帧体检**：照片里的人鼻尖朝画面哪一侧，头就只能往哪一侧微转——这是防换脸的核心开关。
-
-### 多镜头段落规划（脚本单独使用）
-
-```bash
-# 15 秒切 5 段，第 4 段有台词
-python scripts/generate_storyboard_plan.py --duration 15 --shots 5 --dialogue-shot 4
-
-# 指定景别顺序，可复现
-python scripts/generate_storyboard_plan.py --duration 12 --shots 4 \
-    --shots-order "中景,近景,特写,全景" --seed 42
-
-# 输出 JSON 供脚本消费
-python scripts/generate_storyboard_plan.py --duration 15 --shots 5 --json
-```
-
-输出示例（节选）：
-
-```text
-时长：15.00 秒 | 帧率：24 fps | 总帧数：360 帧 | 段落数：5
-
-### [00.00-03.25s] 第 0–78 帧 | 中景
-    画面任务：建立环境与人物处境
-
-### [03.25-06.08s] 第 78–146 帧 | 近景
-    画面任务：推进动作，交代关键事件
-...
-### [09.29-12.17s] 第 223–292 帧 | 近景  ← 有台词
-    画面任务：推进动作，交代关键事件
-    台词要求：在这段内某一刻写明「他/她[语气]说："逐字台词"，嘴部清晰可见」；
-              台词只写一次，【声音】段不重复抄；15 秒内总台词约 30–50 字。
-```
-
-段长刻意不做等分（首尾略长、中间随机扰动），避免成片出现节拍器感。
-
-### 一键管线（可选，需小云雀 CLI）
-
-`scripts/pipeline.py` 把整条链路串起来，省去手工传参和记命令：
-
-```bash
-# 生图（Seedream 5.5，1.5K，每次只出 1 张）
-python scripts/pipeline.py image --prompt "唐宫女胸像特写…" --dir outputs/demo
-
-# 修补首帧左上角「AI生成」水印
-python scripts/pipeline.py patch --image outputs/demo/xxx.png --out outputs/demo/firstframe_clean.png
-
-# 图生视频（默认 Seedance 2.5 Flash + 480p + 首帧模式）
-python scripts/pipeline.py video --image outputs/demo/firstframe_clean.png \
-    --prompt-file outputs/demo/prompt.md --duration 4 --dir outputs/demo-flash
-```
-
-已内建的踩坑修正（不要改掉）：
-
-| 实现 | 原因 |
-|---|---|
-| `generate-image` 显式 `--generate-image-count 1` | CLI 默认一次出 4 张、按张计费，不写会多扣 3 倍积分 |
-| 生图默认 1.5K，首帧送模型前转 1080×1920 JPEG(q88) | 2K PNG 约 4.8MB，上传超时；JPEG 约 240KB |
-| 水印修补坐标按图宽 / 1600 等比缩放 | 分辨率变化时坐标不缩放会补错位置 |
-
-外部依赖：`pippit-tool-cli`（PATH 可找到，或用 `--cli` 指定）、`magick`（ImageMagick）、`ffprobe`（ffmpeg）。脚本会自行在 PATH 中查找 CLI，不绑定任何用户目录。提交付费任务前请用 `get-credit-balance` 核对余额。
 
 ---
 
